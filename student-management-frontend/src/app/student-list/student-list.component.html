@@ -1,0 +1,45 @@
+<div class="card">
+  <div class="card-header">
+    <h3>Directory Registry</h3>
+    <button class="btn" (click)="onAddNew()">Register New</button>
+  </div>
+  
+  <div class="table-wrapper">
+    <table>
+      <thead>
+        <tr>
+          <th>Name</th>
+          <th>Reg No</th>
+          <th>Department</th>
+          <th>Year</th>
+          <th>Email</th>
+          <th>Phone</th>
+          <th>Actions</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let student of students">
+          <td><strong>{{student.name}}</strong></td>
+          <td>{{student.registerNumber}}</td>
+          <td>{{student.department}}</td>
+          <td>{{student.year}}</td>
+          <td>{{student.email}}</td>
+          <td>{{student.phone}}</td>
+          <td>
+            <div class="action-buttons">
+              <button class="btn btn-warning" (click)="onEdit(student)">Edit</button>
+              <button class="btn btn-danger" (click)="onDelete(student._id)">Delete</button>
+            </div>
+          </td>
+        </tr>
+        <tr *ngIf="students.length === 0">
+          <td colspan="7">
+            <div class="empty-state">
+              <p>No records found. Get started by registering a new student.</p>
+            </div>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</div>

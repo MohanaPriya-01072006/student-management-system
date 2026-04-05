@@ -1,0 +1,21 @@
+<div class="app-container">
+  <div class="hero-banner">
+    <div class="header-text">
+      <h1>Student Management Application</h1>
+      <p>Manage all institution records efficiently</p>
+    </div>
+    <img src="assets/hero-image.png" alt="Dashboard Hero Indicator" class="hero-image" />
+  </div>
+
+  <div *ngIf="currentView === 'list'">
+    <app-student-list (addStudent)="onAddStudent()" (editStudent)="onEditStudent($event)"></app-student-list>
+  </div>
+
+  <div *ngIf="currentView === 'add'">
+    <app-student-add (cancel)="onCancel()" (saved)="onSaved()"></app-student-add>
+  </div>
+
+  <div *ngIf="currentView === 'edit'">
+    <app-student-edit [studentData]="selectedStudent" (cancel)="onCancel()" (saved)="onSaved()"></app-student-edit>
+  </div>
+</div>

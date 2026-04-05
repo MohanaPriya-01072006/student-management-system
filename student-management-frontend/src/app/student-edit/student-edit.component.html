@@ -1,0 +1,46 @@
+<div class="card">
+  <div class="card-header">
+    <h3>Modify Records</h3>
+  </div>
+  
+  <form (ngSubmit)="onSubmit()" #studentForm="ngForm">
+    <div class="form-grid">
+      <div class="form-group">
+        <label>Full Name</label>
+        <input type="text" class="form-control" name="name" [(ngModel)]="student.name">
+      </div>
+      <div class="form-group">
+        <label>Register Number</label>
+        <input type="text" class="form-control" name="registerNumber" [(ngModel)]="student.registerNumber">
+      </div>
+      <div class="form-group">
+        <label>Department</label>
+        <select class="form-control" name="department" [(ngModel)]="student.department">
+          <option value="CSE">Computer Science</option>
+          <option value="ECE">Electronics</option>
+          <option value="IT">Information Tech</option>
+          <option value="Mechanical">Mechanical</option>
+          <option value="Civil">Civil</option>
+          <option value="MBA">Business Admin</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label>Academic Year</label>
+        <input type="number" class="form-control" name="year" [(ngModel)]="student.year">
+      </div>
+      <div class="form-group">
+        <label>Email Address</label>
+        <input type="email" class="form-control" name="email" [(ngModel)]="student.email">
+      </div>
+      <div class="form-group">
+        <label>Phone Number</label>
+        <input type="number" class="form-control" name="phone" [(ngModel)]="student.phone">
+      </div>
+    </div>
+    
+    <div style="display: flex; gap: 10px; justify-content: flex-end; margin-top: 20px; border-top: 1px solid var(--border); padding-top: 20px;">
+      <button type="button" class="btn btn-secondary" (click)="onCancel()">Discard</button>
+      <button type="submit" class="btn btn-warning">Update Records</button>
+    </div>
+  </form>
+</div>
